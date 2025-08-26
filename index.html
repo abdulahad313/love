@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proposal for Angela</title>
+  <meta name="description" content="Angela, you are the love of my life. Will you say YES to forever with me?">
+  <style>
+    :root { --pink1:#ffafbd; --pink2:#ffc3a0; --btn:#ff4b5c; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--pink1), var(--pink2));
+      display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; overflow:hidden;
+    }
+    .card{
+      background: rgba(0,0,0,.35);
+      padding:28px 22px; border-radius:22px; width:min(720px,92%); 
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      animation: fade .9s ease-out;
+    }
+    h1{margin:0 0 10px;font-size:clamp(28px,6vw,44px)}
+    p{margin:0 0 18px;font-size:clamp(16px,3.5vw,20px);opacity:.95;line-height:1.45}
+    button{
+      padding:12px 26px; font-size:18px; border:none; border-radius:999px;
+      background:var(--btn); color:#fff; cursor:pointer; transition:.2s transform,.2s filter;
+    }
+    button:active{transform:scale(.97)}
+    .heart{
+      position:fixed; top:-10px; font-size:24px; will-change:transform,opacity;
+      animation: fall linear forwards;
+    }
+    @keyframes fall{to{transform:translateY(105vh); opacity:0}}
+    @keyframes fade{from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:translateY(0)}}
+    .note{font-size:12px; opacity:.8; margin-top:10px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Angela ❤️</h1>
+    <p>You are the love of my life…<br>
+       Will you make me the happiest man alive and say YES to forever with me?</p>
+    <button id="yesBtn">YES! 💍</button>
+    <div class="note">Tap YES and watch the hearts rain ✨</div>
+  </main>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    yesBtn.addEventListener('click', () => heartRain(60)); // 60 hearts
+
+    function heartRain(count){
+      for(let i=0;i<count;i++){
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.textContent = '❤️';
+        h.style.left = Math.random()*100 + 'vw';
+        h.style.fontSize = (18 + Math.random()*22) + 'px';
+        h.style.animationDuration = (2 + Math.random()*3) + 's';
+        document.body.appendChild(h);
+        setTimeout(()=> h.remove(), 6000);
+      }
+      alert('She said YES! 🎉');
+    }
+  </script>
+</body>
+</html>
